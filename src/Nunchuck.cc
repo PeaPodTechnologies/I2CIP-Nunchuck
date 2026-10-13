@@ -90,7 +90,7 @@ i2cip_errorlevel_t Nunchuck::get(i2cip_nunchuck_t& dest, void* const& args) {
 }
 
 void Nunchuck::printToScreen(Stream& out, uint8_t width, uint8_t height, bool border, bool circle) {
-  // width *= 2; // accounts for character aspect ratio; trying to make it square
+  width *= 2; // accounts for character aspect ratio; trying to make it square
   i2cip_nunchuck_t data = this->getCache();
 
   // Pixel position
@@ -105,7 +105,8 @@ void Nunchuck::printToScreen(Stream& out, uint8_t width, uint8_t height, bool bo
     for(int ix = 0; ix < width; ix++) {
       if(ix == _x && iy == _y) {
         // out.print(use_bold ? 'X' : (use_z ? 'N' : (circle ? '#' : '@')));
-        out.print('X'); // "Crosshair" cursor
+        // out.print('X'); // "Crosshair" cursor
+        out.print(data.c && data.z ? '@' : data.z ? 'Z' : data.c ? 'C' : 'X');
       } else if(circle) {
         // Unit Circle
         double unit_x = 1.0 - ((2.0 * ix) / width);
