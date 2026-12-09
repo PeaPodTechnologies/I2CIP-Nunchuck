@@ -31,19 +31,19 @@ i2cip_errorlevel_t Nunchuck::get(i2cip_nunchuck_t& dest, void* const& args) {
   }
 
   i2cip_errorlevel_t errlev;
-  #ifdef I2CIP_DEBUG_SERIAL
-    DEBUG_DELAY();
-    I2CIP_DEBUG_SERIAL.print(F("[NUNCHUCK] "));
-    I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_I2CBUS(fqa), HEX);
-    I2CIP_DEBUG_SERIAL.print(':');
-    I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_MODULE(fqa), HEX);
-    I2CIP_DEBUG_SERIAL.print(':');
-    I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_MUXBUS(fqa), HEX);
-    I2CIP_DEBUG_SERIAL.print(':');
-    I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_DEVADR(fqa), HEX);
+  // #ifdef I2CIP_DEBUG_SERIAL
+  //   DEBUG_DELAY();
+  //   I2CIP_DEBUG_SERIAL.print(F("[NUNCHUCK] "));
+  //   I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_I2CBUS(fqa), HEX);
+  //   I2CIP_DEBUG_SERIAL.print(':');
+  //   I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_MODULE(fqa), HEX);
+  //   I2CIP_DEBUG_SERIAL.print(':');
+  //   I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_MUXBUS(fqa), HEX);
+  //   I2CIP_DEBUG_SERIAL.print(':');
+  //   I2CIP_DEBUG_SERIAL.print(I2CIP_FQA_SEG_DEVADR(fqa), HEX);
 
-    DEBUG_DELAY();
-  #endif
+  //   DEBUG_DELAY();
+  // #endif
 
   uint8_t temp[NUNCHUCK_READLEN];
   size_t len = NUNCHUCK_READLEN;
